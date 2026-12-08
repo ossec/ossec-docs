@@ -3,6 +3,19 @@
 Change Log
 ----------
 
+4.5.1 (2026/12/06 16:26 +00:00)
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+- Security maintenance release on the 4.5.0 baseline (this fix only).
+- Preserve Unicode filename identity in the Windows agent FIM path
+  (UTF-8 internally with wide Win32 APIs). Fixes best-fit ACP collisions
+  and silent skips of unmappable names in ``syscheck.fp`` (#2501,
+  GHSA-g356-8gq8-h45x; reported by @mari0d).
+- Upgrade notes: Windows ``report_changes`` content diffs remain Unix-only;
+  first post-upgrade full check may re-baseline previously mangled or
+  skipped Unicode FIM path keys (FIM maintenance mode can quiet that scan).
+- See the GitHub 4.5.1 release notes for the full advisory text.
+
 4.5.0 (2026/11/12 18:00 +00:00)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
