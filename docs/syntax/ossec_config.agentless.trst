@@ -33,3 +33,24 @@
 - arguments 
 
    This defines the arguments passed to the script.
+
+- threads / max_threads
+
+   .. versionadded:: 4.6.0
+
+   Enables a bounded worker pool in ``ossec-agentlessd`` so host checks can run
+   in parallel. May be specified inside an ``<agentless>`` block (including a
+   config-only ``<agentless>`` block). The initial script test pass remains
+   serial.
+
+   **Default:** 1 (serial execution)
+
+   **Allowed:** Any integer >= 1
+
+   **Example:**
+
+   .. code-block:: xml
+
+      <agentless>
+        <max_threads>3</max_threads>
+      </agentless>

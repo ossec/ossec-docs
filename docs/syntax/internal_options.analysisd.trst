@@ -34,9 +34,21 @@
 
    - analysisd.fts_min_size_for_str
 
-       **Default:** 14
+       Minimum string size (counted after decoder name) for FTS records.
 
-       **Allowed:** Any integer 
+       **Default:** 8
+
+       **Allowed:** Any integer
+
+   - analysisd.hostinfo_store_size
+
+       .. versionadded:: 4.6.0
+
+       Maximum number of hostinfo entries kept in memory and at ``queue/fts/hostinfo`` (oldest entries are dropped beyond this cap).
+
+       **Default:** 16384
+
+       **Allowed:** 1024 to 1000000 
 
    - analysisd.log_fw
 
