@@ -168,6 +168,23 @@ OSSEC 4.5.0 Migration Notes
   The ``<prefilter_cmd>`` option in ``<syscheck>`` has been retired. The tag will
   emit a warning during configuration loading and is ignored.
 
+OSSEC 4.6.0 Migration Notes
+---------------------------
+
+**Windows Agent File Diffs (report_changes)**
+  Starting in 4.6.0, Windows agents with ``report_changes="yes"`` store file
+  content snapshots under ``queue/diff/local/<sha256>/`` and include content
+  diffs in subsequent FIM alerts. The first scan after enabling or upgrading
+  creates the initial baseline snapshot without diff text; diffs appear on
+  later changes. ``queue/diff`` and ``queue/diff/local`` are restricted to
+  SYSTEM and Administrators (protected DACL).
+
+**Database Output: Location Index Scripts**
+  Existing MySQL and PostgreSQL ``ossec-dbd`` installations can apply the
+  location index upgrade scripts in ``src/os_dbd/upgrade-location-index-mysql.sql``
+  and ``src/os_dbd/upgrade-location-index-postgresql.sql`` to speed up location
+  lookups.
+
 See also
 --------
 

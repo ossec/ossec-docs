@@ -3,6 +3,41 @@
 Change Log
 ----------
 
+4.6.0 (2026/12/28)
+~~~~~~~~~~~~~~~~~~
+
+- **New Features:**
+  - Windows agent ``report_changes`` file content diffs (#2523): normalized
+    local paths are stored under ``queue/diff/local/<sha256>/`` with a
+    protected DACL restricted to SYSTEM and Administrators; ``fc.exe /n /t``
+    runs without a shell under a 512 MiB job memory limit, output cap, and
+    ``syscheck.diff_max_time`` budget, converting output to Unix ``diff(1)``
+    format. Failed alert deliveries restore the prior snapshot so retries
+    still include the diff.
+  - Dynamic field interpolation in rule ``<description>`` (#2524): ``$(field)``
+    tokens are expanded per-event at alert time for all built-in decoder
+    ``<order>`` fields and custom dynamic fields across log, JSON, Prelude,
+    and ``ossec-logtest`` output, while keeping the shared rule template
+    unchanged.
+  - Parallel host checks in ``ossec-agentlessd`` (#2526, @shazaum): opt-in
+    worker pool configured via ``<threads>`` or ``<max_threads>`` (default
+    ``1`` preserves serial execution; refs #1753).
+- **Security & Hardening:**
+  - Bulk hardening across ``analysisd``, ``syscheckd``/``rootcheck``,
+    ``logcollector``, ``remoted``/``agentd``, ``authd``, ``execd``, ``maild``,
+    ``csyslogd``, ``monitord``, ``dbd``, and Active Response scripts
+    (#2488–#2522), including ``ip-customblock.sh`` path traversal
+    (GHSA-p82h-q6hf-cmc9; reported by @inanna-malick).
+  - New ``internal_options.conf`` limits: ``syscheck.diff_max_time``
+    (default 10 s/min), ``syscheck.max_watches`` (default 0 / auto), and
+    ``analysisd.hostinfo_store_size`` (default 16384).
+- **Upgrade notes:**
+  - Windows agents with ``report_changes="yes"`` now store snapshots under
+    ``queue/diff`` (restricted to SYSTEM and Administrators) and include
+    content diffs on subsequent changes.
+- See the GitHub 4.6.0 release notes and ``CHANGELOG.md`` for the full list
+  of security advisories, reporter credits, and bug fixes.
+
 4.5.1 (2026/12/06 16:26 +00:00)
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 

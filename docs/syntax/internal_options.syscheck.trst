@@ -29,3 +29,19 @@
        Maximum total size in kilobytes (KB) that the ``queue/diff`` snapshot directory is permitted to occupy (range 0 to 2097151). When this quota is reached, new snapshot copies are halted to prevent disk exhaustion. Setting this to 0 disables the limit.
 
        **Default:** 1048576
+
+   - syscheck.diff_max_time
+
+       .. versionadded:: 4.6.0
+
+       Maximum cumulative diff CPU/wall seconds per minute allowed for ``report_changes`` (range 0 to 60). Small files (<= 64 KiB) still receive a 1-second slice so ordinary config diffs succeed even if a large file exhausts the minute's budget. Setting this to 0 disables the limit.
+
+       **Default:** 10
+
+   - syscheck.max_watches
+
+       .. versionadded:: 4.6.0
+
+       Maximum number of ``inotify`` watches ``ossec-syscheckd`` may hold on Unix (range 0 to 1048576). A value of ``0`` uses half of ``/proc/sys/fs/inotify/max_user_watches``.
+
+       **Default:** 0

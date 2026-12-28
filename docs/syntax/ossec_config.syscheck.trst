@@ -25,11 +25,15 @@
 
     - **report_changes**: Value=yes
 
-        - Report diffs of file changes.  This is limited to text files at this time.
+        - Report diffs of file changes. This is intended for text files.
 
-        .. note::
-
-           This option is only available on Unix-like systems.
+        .. versionchanged:: 4.6.0
+           Added Windows agent support using native ``fc.exe /n /t`` (no shell,
+           512 MiB job memory limit, output cap, and ``syscheck.diff_max_time``
+           budget), formatting diffs in the same ``<`` / ``---`` / ``>`` layout
+           as Unix ``diff(1)``. On Windows, snapshots are stored under
+           ``queue/diff/local/<sha256>/`` with a protected DACL restricted to
+           SYSTEM and Administrators.
 
     - **check_all**: Value=yes
 

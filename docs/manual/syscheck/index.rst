@@ -189,7 +189,7 @@ scan completes.
 Report Changes
 --------------
 
-OSSEC supports sending diffs when changes are made to text files on Linux and unix systems.
+OSSEC supports sending diffs when changes are made to text files on Linux, Unix, and (starting in 4.6.0) Windows agents.
 
 Configuring syscheck to show diffs is simple, add ``report_changes="yes"`` to the ``<directories`` option. 
 For example:
@@ -203,15 +203,19 @@ For example:
 
 .. note:: 
 
-    Report Changes can only work with text files, and the changes are stored on the agent 
-    inside ``/var/ossec/queue/diff/local/dir/file``.
+    Report Changes is intended for text files. On Unix/Linux agents, snapshots are stored
+    inside ``/var/ossec/queue/diff/local/dir/file``. On Windows agents (4.6.0+), snapshots
+    are stored under ``queue/diff/local/<sha256>/`` (restricted to SYSTEM and Administrators)
+    and diffs are generated with ``fc.exe /n /t`` in the same ``<`` / ``---`` / ``>`` format
+    as Unix ``diff(1)``.
 
     When a diff exceeds the maximum message size, OSSEC truncates the output and records
     a notice in the alert rather than failing silently.
     
-    If OSSEC has not been compiled with libmagic support, report_changes will copy any file 
-    designated, e.g. mp3, iso, executable, /chroot/dev/urandom (which would fill your hard drive). 
-    So unless libmagic is used, be very carefull on which directory you enable report_changes.
+    If OSSEC has not been compiled with libmagic support (or on Windows), report_changes will
+    copy any file designated, e.g. mp3, iso, executable, /chroot/dev/urandom (bounded by
+    ``syscheck.diff_max_size`` and ``syscheck.diff_quota_size``). So unless libmagic is used,
+    be very careful on which directory you enable report_changes.
 
 
 MD5 whitelist database

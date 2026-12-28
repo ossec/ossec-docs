@@ -272,9 +272,23 @@
 
 - description 
 
-   - Rule description. 
+   - Rule description.
 
-   - **Allowed:** Any string 
+   - **Allowed:** Any string
+
+   .. versionchanged:: 4.6.0
+      Supports ``$(field)`` dynamic field interpolation at alert time across
+      log, JSON, Prelude, and ``ossec-logtest`` output while leaving the shared
+      rule template unchanged. Any field extracted by a decoder's ``<order>``
+      can be referenced (case-insensitively), including built-in fields
+      (``srcip``, ``dstip``, ``srcport``, ``dstport``, ``protocol``,
+      ``action``, ``id``, ``url``, ``data`` / ``extra_data``, ``status``,
+      ``srcuser``, ``dstuser`` / ``user``, ``system_name`` / ``systemname``,
+      ``filename``) and custom dynamic fields. Unknown or unset tokens are left
+      literal, expansion is single-pass, and ``CR``/``LF`` characters in
+      substituted values are replaced with spaces.
+
+   - **Example:** ``<description>SSH login for $(dstuser) from $(srcip)</description>``
 
 - list 
 
