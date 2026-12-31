@@ -223,6 +223,8 @@ MD5 whitelist database
 
 `ossec-analysisd` can query an sqlite database for known-good md5 hashes.
 The database should contain the hashes, file names, and an optional date.
+Managers that enable this feature should run 4.6.1 or later and be built
+with ``USE_SQLITE``.
 
 This feature uses code from `Xavier Mertens. <https://blog.rootshell.be/2013/05/13/improving-file-integrity-monitoring-with-ossec/>`_
 

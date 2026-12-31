@@ -168,6 +168,29 @@ OSSEC 4.5.0 Migration Notes
   The ``<prefilter_cmd>`` option in ``<syscheck>`` has been retired. The tag will
   emit a warning during configuration loading and is ignored.
 
+OSSEC 4.6.1 Migration Notes
+---------------------------
+
+**Syscheck MD5 allowlist**
+  Managers that enable ``<md5_allowlist>`` / ``<md5_whitelist>`` should
+  upgrade to 4.6.1 and keep the manager built with ``USE_SQLITE``.
+  This is a maintenance fix for the SQLite lookup; the database path and
+  schema are unchanged.
+
+**Windows agent OpenSSL startup**
+  Starting in 4.6.1, Windows agents initialize OpenSSL with configuration
+  loading disabled and point ``OPENSSL_CONF``, ``OPENSSL_MODULES``, and
+  ``OPENSSL_ENGINES`` at the reserved ``NUL`` device. Upgrade Windows
+  agents to pick up this hardening. Until then, pre-creating ``C:\usr``
+  with ACLs that deny write access to non-administrators remains a
+  workaround.
+
+**Non-regular symlink hashes**
+  Syscheck now keeps a stable hash for a symlink whose target is not a
+  regular file (dangling, directory, FIFO, or device). After upgrading,
+  the first scan may emit a one-time integrity change if earlier 4.6.0
+  scans stored alternating ``none`` and target-path hashes.
+
 OSSEC 4.6.0 Migration Notes
 ---------------------------
 

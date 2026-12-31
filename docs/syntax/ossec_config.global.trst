@@ -310,7 +310,9 @@
 
        .. versionadded:: 3.0
 
-       Define an sqlite database for white listed MD5 hashes.
+       Define an sqlite database for white listed MD5 hashes. Managers that
+       enable this option should run 4.6.1 or later and be built with
+       ``USE_SQLITE``.
 
       **Example:**
 

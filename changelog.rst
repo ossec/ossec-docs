@@ -3,6 +3,27 @@
 Change Log
 ----------
 
+4.6.1 (2026/12/31)
+~~~~~~~~~~~~~~~~~~
+
+- Maintenance release on the 4.6.0 baseline.
+- Copy the syscheck MD5 field into caller-owned storage before the SQLite
+  ``md5_allowlist`` / ``md5_whitelist`` lookup (#2540,
+  GHSA-vqw5-mj98-c2m7; reported by Inanna Malick).
+- Harden Windows agent OpenSSL startup so bundled MinGW ``libcrypto`` does
+  not load a user-writable ``openssl.cnf`` or provider/engine DLL from the
+  compiled-in Unix search path (#2543, GHSA-m7qf-9jqr-24wm; reported by
+  Mario R. De Tore).
+- Keep non-regular symlink hashes stable across syscheck scans (#2539,
+  #2538; reported by Vítor Correia).
+- Upgrade notes: managers that enable ``<md5_allowlist>`` /
+  ``<md5_whitelist>`` should upgrade and keep the manager built with
+  ``USE_SQLITE``. Windows agents pick up the OpenSSL startup hardening on
+  install or upgrade. Until then, pre-creating ``C:\usr`` with ACLs that
+  deny write access to non-administrators remains a workaround.
+- See the GitHub 4.6.1 release notes and ``CHANGELOG.md`` for the full list
+  of security advisories, reporter credits, and bug fixes.
+
 4.6.0 (2026/12/28)
 ~~~~~~~~~~~~~~~~~~
 
